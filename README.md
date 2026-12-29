@@ -14,7 +14,7 @@ Progetto di **Ingegneria del Software** - Corso di Laurea in Informatica per il 
 
 ## Organizzazione del lavoro (Scrum)
 
-- **Project board:** https://github.com/users/Esteefania/projects/1
+- **Project board:** https://github.com/users/Sorinola/projects/2
 - Il lavoro è suddiviso in 3 sprint; i ruoli di Product Owner, Scrum Master e Developer ruotano a ogni sprint.
 - Ogni funzionalità parte da una issue, viene sviluppata su un branch dedicato e integrata tramite pull request revisionata da un altro membro del gruppo.
 
