@@ -32,6 +32,8 @@ public class RegistrazioneGui {
 		mainPanel.setWidth("100%");
 		mainPanel.setHorizontalAlignment(HasHorizontalAlignment.ALIGN_CENTER);
 
+		Button loginButton = new Button("Hai già un account? Accedi");
+
 		mainPanel.add(new HTML("<h1>Registrati a SkillShare</h1>"));
 		mainPanel.add(new Label("Username"));
 		mainPanel.add(usernameField);
@@ -41,9 +43,11 @@ public class RegistrazioneGui {
 		mainPanel.add(passwordField);
 		mainPanel.add(registratiButton);
 		mainPanel.add(messaggioLabel);
+		mainPanel.add(loginButton);
 		RootPanel.get().add(mainPanel);
 
 		registratiButton.addClickHandler(event -> registra());
+		loginButton.addClickHandler(event -> new LoginGui().mostra());
 		usernameField.setFocus(true);
 	}
 
