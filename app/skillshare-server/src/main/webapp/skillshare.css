@@ -32,3 +32,15 @@ h1 {
 #closeButton {
   margin: 15px 6px 6px;
 }
+
+/** Il riquadro di un annuncio (pagine Pubblica annuncio e Marketplace) */
+.annuncio {
+  width: 420px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.annuncioTitolo {
+  font-weight: bold;
+}
