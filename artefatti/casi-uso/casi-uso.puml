@@ -1,0 +1,40 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam dpi 150
+actor Visitatore
+actor Utente
+
+rectangle "Sistema SkillShare" {
+  usecase "Registra Account" as UC1
+  usecase "Effettua Login" as UC2
+  usecase "Effettua Logout" as UC3
+  usecase "Modifica Profilo" as UC4
+  usecase "Visualizza Profilo Utente" as UC5
+  usecase "Pubblica Annuncio" as UC6
+  usecase "Modifica Annuncio" as UC7
+  usecase "Rimuovi Annuncio" as UC8
+  usecase "Consulta Marketplace" as UC9
+  usecase "Invia Richiesta di Scambio" as UC10
+  usecase "Rispondi a Richiesta di Scambio" as UC11
+  usecase "Invia Messaggio in Chat" as UC12
+  usecase "Completa Scambio" as UC13
+  usecase "Lascia Recensione" as UC14
+}
+
+Visitatore -- UC1
+Visitatore -- UC2
+Utente -- UC3
+Utente -- UC4
+Utente -- UC5
+Utente -- UC6
+Utente -- UC7
+Utente -- UC8
+Utente -- UC9
+Utente -- UC10
+Utente -- UC11
+Utente -- UC12
+Utente -- UC13
+Utente -- UC14
+@enduml
