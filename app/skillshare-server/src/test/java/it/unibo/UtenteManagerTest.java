@@ -62,4 +62,35 @@ class UtenteManagerTest {
 		assertThrows(IllegalArgumentException.class, () -> manager.registra("mario", "Mario", null));
 		assertNull(repository.trova("mario"));
 	}
+
+	@Test
+	void login_riesceConCredenzialiGiuste() {
+		manager.registra("mario", "Mario Rossi", "1234");
+
+		Utente utente = manager.login("mario", "1234");
+		assertEquals("Mario Rossi", utente.getNome());
+	}
+
+	@Test
+	void login_nonMandaLHashAlClient() {
+		manager.registra("mario", "Mario Rossi", "1234");
+
+		assertNull(manager.login("mario", "1234").getPasswordHash());
+		assertNotNull(repository.trova("mario").getPasswordHash());
+	}
+
+	@Test
+	void login_rifiutaCredenzialiSbagliate() {
+		manager.registra("mario", "Mario Rossi", "1234");
+
+		assertNull(manager.login("mario", "sbagliata"));
+		assertNull(manager.login("nessuno", "1234"));
+		assertNull(manager.login("mario", ""));
+	}
+
+	@Test
+	void getProfilo_restituisceNullSeLUtenteNonEsiste() {
+		assertNull(manager.getProfilo("nessuno"));
+		assertNull(manager.getProfilo(null));
+	}
 }
