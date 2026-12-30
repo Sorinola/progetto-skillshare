@@ -33,12 +33,14 @@ public class HomeGui {
 
 		Button pubblicaButton = new Button("Pubblica annuncio");
 		Button marketplaceButton = new Button("Marketplace");
+		Button richiesteButton = new Button("Richieste ricevute");
 		Button esciButton = new Button("Esci");
 
 		mainPanel.add(new HTML("<h1>SkillShare</h1>"));
 		mainPanel.add(new Label("Ciao, " + utente.getNome() + "!"));
 		mainPanel.add(pubblicaButton);
 		mainPanel.add(marketplaceButton);
+		mainPanel.add(richiesteButton);
 		mainPanel.add(esciButton);
 		mainPanel.add(messaggioLabel);
 		RootPanel.get().add(mainPanel);
@@ -46,6 +48,7 @@ public class HomeGui {
 		messaggioLabel.addStyleName("serverResponseLabelError");
 		pubblicaButton.addClickHandler(event -> new PubblicaAnnuncioGui(utente).mostra());
 		marketplaceButton.addClickHandler(event -> new MarketplaceGui(utente).mostra());
+		richiesteButton.addClickHandler(event -> new RichiesteRicevuteGui(utente).mostra());
 		esciButton.addClickHandler(event -> esci());
 	}
 

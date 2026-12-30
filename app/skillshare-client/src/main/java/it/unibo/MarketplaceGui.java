@@ -69,7 +69,7 @@ public class MarketplaceGui {
 		});
 	}
 
-	/** Il riquadro con i dati di un annuncio. Qui la #7 aggiunge il bottone "Richiedi scambio". */
+	/** Il riquadro con i dati di un annuncio e il bottone per richiedere lo scambio. */
 	private VerticalPanel creaRiga(Annuncio annuncio) {
 		VerticalPanel riga = new VerticalPanel();
 		riga.addStyleName("annuncio");
@@ -80,6 +80,9 @@ public class MarketplaceGui {
 		riga.add(new Label(annuncio.getDescrizione()));
 		riga.add(new Label("Disponibilità: " + annuncio.getDisponibilita()));
 		riga.add(new Label("In cambio chiede: " + annuncio.getControprestazione()));
+		Button richiediButton = new Button("Richiedi scambio");
+		richiediButton.addClickHandler(event -> new RichiediScambioGui(utente, annuncio).mostra());
+		riga.add(richiediButton);
 		return riga;
 	}
 }
