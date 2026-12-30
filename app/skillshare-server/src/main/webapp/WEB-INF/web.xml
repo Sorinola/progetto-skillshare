@@ -40,6 +40,15 @@
     <url-pattern>/app/annunci</url-pattern>
   </servlet-mapping>
 
+  <servlet>
+    <servlet-name>scambioServlet</servlet-name>
+    <servlet-class>it.unibo.ScambioServiceImpl</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>scambioServlet</servlet-name>
+    <url-pattern>/app/scambio</url-pattern>
+  </servlet-mapping>
+
 	<!-- Default page to serve -->
   <welcome-file-list>
     <welcome-file>index.html</welcome-file>
