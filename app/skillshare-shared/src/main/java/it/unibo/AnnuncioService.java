@@ -15,6 +15,12 @@ public interface AnnuncioService extends RemoteService {
 	/** Pubblica un annuncio dell'utente loggato. Non riesce se manca un campo. */
 	Esito pubblica(Annuncio annuncio);
 
+	/** Modifica un annuncio dell'utente loggato (annuncio.getId() dice quale). */
+	Esito modifica(Annuncio annuncio);
+
+	/** Elimina un annuncio dell'utente loggato. */
+	Esito rimuovi(String annuncioId);
+
 	/** Restituisce gli annunci dell'utente loggato, dal più recente. */
 	List<Annuncio> getMiei();
 

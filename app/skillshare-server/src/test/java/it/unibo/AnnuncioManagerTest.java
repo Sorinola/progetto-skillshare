@@ -110,4 +110,88 @@ class AnnuncioManagerTest {
 		assertEquals("Nuovo", altri.get(0).getTitolo());
 		assertEquals("Vecchio", altri.get(1).getTitolo());
 	}
+
+	// --- #9 Modificare e rimuovere un annuncio ---
+
+	@Test
+	void modificaCambiaITestiMaNonIdAutoreEData() {
+		Annuncio originale = manager.pubblica("mario", dati("Pasta fresca"));
+		Annuncio nuovo = dati("Pasta fresca e gnocchi");
+		nuovo.setId(originale.getId());
+		nuovo.setDisponibilita("Domenica pomeriggio");
+
+		manager.modifica("mario", nuovo);
+
+		Annuncio salvato = repository.trova(originale.getId());
+		assertEquals("Pasta fresca e gnocchi", salvato.getTitolo());
+		assertEquals("Domenica pomeriggio", salvato.getDisponibilita());
+		assertEquals("mario", salvato.getAutoreUsername());
+		assertEquals(originale.getDataCreazione(), salvato.getDataCreazione());
+		assertEquals(1, manager.getMiei("mario").size());
+	}
+
+	@Test
+	void nonSiPuoModificareLAnnuncioDiUnAltro() {
+		Annuncio originale = manager.pubblica("mario", dati("Pasta fresca"));
+		Annuncio nuovo = dati("Rubato");
+		nuovo.setId(originale.getId());
+
+		IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+				() -> manager.modifica("luigi", nuovo));
+		assertEquals("Puoi modificare solo i tuoi annunci.", e.getMessage());
+		assertEquals("Pasta fresca", repository.trova(originale.getId()).getTitolo());
+	}
+
+	@Test
+	void modificaConCampoVuotoNonSalva() {
+		Annuncio originale = manager.pubblica("mario", dati("Pasta fresca"));
+		Annuncio nuovo = dati("Pasta fresca");
+		nuovo.setId(originale.getId());
+		nuovo.setDisponibilita("  ");
+
+		assertThrows(IllegalArgumentException.class, () -> manager.modifica("mario", nuovo));
+		assertEquals("Sabato mattina", repository.trova(originale.getId()).getDisponibilita());
+	}
+
+	@Test
+	void modificaDiUnAnnuncioCheNonEsiste() {
+		Annuncio nuovo = dati("Fantasma");
+		nuovo.setId("id-inesistente");
+
+		IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+				() -> manager.modifica("mario", nuovo));
+		assertEquals("Questo annuncio non esiste più.", e.getMessage());
+	}
+
+	@Test
+	void rimuoviTogliLAnnuncioDaMieiEDalMarketplace() {
+		Annuncio annuncio = manager.pubblica("mario", dati("Pasta fresca"));
+
+		manager.rimuovi("mario", annuncio.getId());
+
+		assertNull(repository.trova(annuncio.getId()));
+		assertTrue(manager.getMiei("mario").isEmpty());
+		assertTrue(manager.getAltri("luigi").isEmpty());
+	}
+
+	@Test
+	void nonSiPuoEliminareLAnnuncioDiUnAltro() {
+		Annuncio annuncio = manager.pubblica("mario", dati("Pasta fresca"));
+
+		IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+				() -> manager.rimuovi("luigi", annuncio.getId()));
+		assertEquals("Puoi eliminare solo i tuoi annunci.", e.getMessage());
+		assertNotNull(repository.trova(annuncio.getId()));
+	}
+
+	@Test
+	void senzaLoginNonSiModificaNeSiElimina() {
+		Annuncio annuncio = manager.pubblica("mario", dati("Pasta fresca"));
+		Annuncio nuovo = dati("Altro");
+		nuovo.setId(annuncio.getId());
+
+		assertThrows(IllegalArgumentException.class, () -> manager.modifica(null, nuovo));
+		assertThrows(IllegalArgumentException.class, () -> manager.rimuovi(null, annuncio.getId()));
+		assertNotNull(repository.trova(annuncio.getId()));
+	}
 }

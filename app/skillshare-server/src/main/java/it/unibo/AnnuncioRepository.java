@@ -27,6 +27,21 @@ public class AnnuncioRepository {
 		return aggiunto;
 	}
 
+	/** Sostituisce un annuncio già salvato con la sua versione modificata. */
+	public void aggiorna(Annuncio annuncio) {
+		annunci().put(annuncio.getId(), annuncio);
+		DatabaseCore.commit();
+	}
+
+	/** Cancella l'annuncio con questo id. Restituisce false se non esisteva. */
+	public boolean rimuovi(String id) {
+		boolean rimosso = id != null && annunci().remove(id) != null;
+		if (rimosso) {
+			DatabaseCore.commit();
+		}
+		return rimosso;
+	}
+
 	/** Restituisce l'annuncio, oppure null se non esiste. */
 	public Annuncio trova(String id) {
 		return id == null ? null : annunci().get(id);
