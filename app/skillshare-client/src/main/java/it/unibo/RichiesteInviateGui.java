@@ -16,6 +16,7 @@ import com.google.gwt.user.client.ui.VerticalPanel;
 
 import it.unibo.model.Annuncio;
 import it.unibo.model.RichiestaScambio;
+import it.unibo.model.StatoRichiesta;
 import it.unibo.model.Utente;
 
 /** La pagina con le richieste di scambio inviate dall'utente e il loro stato. */
@@ -106,7 +107,16 @@ public class RichiesteInviateGui {
 			tabella.setText(riga, 1, richiesta.getDestinatarioUsername());
 			tabella.setText(riga, 2, richiesta.getProposta());
 			tabella.setText(riga, 3, RichiesteRicevuteGui.descrivi(richiesta.getStato()));
+			if (richiesta.getStato() == StatoRichiesta.ACCETTATA) {
+				tabella.setWidget(riga, 4, creaChatButton(richiesta));
+			}
 			riga++;
 		}
+	}
+
+	private Button creaChatButton(RichiestaScambio richiesta) {
+		Button chatButton = new Button("Chat");
+		chatButton.addClickHandler(event -> new ChatGui(utente, richiesta).mostra());
+		return chatButton;
 	}
 }
