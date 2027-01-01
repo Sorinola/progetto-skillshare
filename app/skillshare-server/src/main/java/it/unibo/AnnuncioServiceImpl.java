@@ -25,6 +25,26 @@ public class AnnuncioServiceImpl extends RemoteServiceServlet implements Annunci
 	}
 
 	@Override
+	public Esito modifica(Annuncio annuncio) {
+		try {
+			manager.modifica(utenteLoggato(), annuncio);
+			return new Esito(true, "Modifiche salvate!");
+		} catch (IllegalArgumentException e) {
+			return new Esito(false, e.getMessage());
+		}
+	}
+
+	@Override
+	public Esito rimuovi(String annuncioId) {
+		try {
+			manager.rimuovi(utenteLoggato(), annuncioId);
+			return new Esito(true, "Annuncio eliminato.");
+		} catch (IllegalArgumentException e) {
+			return new Esito(false, e.getMessage());
+		}
+	}
+
+	@Override
 	public List<Annuncio> getMiei() {
 		String username = utenteLoggato();
 		return username == null ? new ArrayList<>() : manager.getMiei(username);

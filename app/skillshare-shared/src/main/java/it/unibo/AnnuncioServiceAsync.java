@@ -12,6 +12,10 @@ public interface AnnuncioServiceAsync {
 
 	void pubblica(Annuncio annuncio, AsyncCallback<Esito> callback);
 
+	void modifica(Annuncio annuncio, AsyncCallback<Esito> callback);
+
+	void rimuovi(String annuncioId, AsyncCallback<Esito> callback);
+
 	void getMiei(AsyncCallback<List<Annuncio>> callback);
 
 	void getAltri(AsyncCallback<List<Annuncio>> callback);
