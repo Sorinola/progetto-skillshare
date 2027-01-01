@@ -34,6 +34,7 @@ public class HomeGui {
 		Button pubblicaButton = new Button("Pubblica annuncio");
 		Button marketplaceButton = new Button("Marketplace");
 		Button richiesteButton = new Button("Richieste ricevute");
+		Button inviateButton = new Button("Richieste inviate");
 		Button esciButton = new Button("Esci");
 
 		mainPanel.add(new HTML("<h1>SkillShare</h1>"));
@@ -41,6 +42,7 @@ public class HomeGui {
 		mainPanel.add(pubblicaButton);
 		mainPanel.add(marketplaceButton);
 		mainPanel.add(richiesteButton);
+		mainPanel.add(inviateButton);
 		mainPanel.add(esciButton);
 		mainPanel.add(messaggioLabel);
 		RootPanel.get().add(mainPanel);
@@ -49,6 +51,7 @@ public class HomeGui {
 		pubblicaButton.addClickHandler(event -> new PubblicaAnnuncioGui(utente).mostra());
 		marketplaceButton.addClickHandler(event -> new MarketplaceGui(utente).mostra());
 		richiesteButton.addClickHandler(event -> new RichiesteRicevuteGui(utente).mostra());
+		inviateButton.addClickHandler(event -> new RichiesteInviateGui(utente).mostra());
 		esciButton.addClickHandler(event -> esci());
 	}
 

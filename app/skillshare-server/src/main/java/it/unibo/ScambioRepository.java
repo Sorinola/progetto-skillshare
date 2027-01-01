@@ -24,6 +24,11 @@ public class ScambioRepository {
 		DatabaseCore.commit();
 	}
 
+	/** Restituisce la richiesta, oppure null se non esiste. */
+	public RichiestaScambio trova(String id) {
+		return id == null ? null : richieste().get(id);
+	}
+
 	/** Restituisce tutte le richieste, senza un ordine preciso. */
 	public List<RichiestaScambio> tutte() {
 		return new ArrayList<>(richieste().values());
