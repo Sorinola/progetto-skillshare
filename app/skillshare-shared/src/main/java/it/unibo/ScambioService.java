@@ -17,4 +17,13 @@ public interface ScambioService extends RemoteService {
 
 	/** Restituisce le richieste ricevute dall'utente loggato, dalla più recente. */
 	List<RichiestaScambio> getRicevute();
+
+	/** Restituisce le richieste inviate dall'utente loggato, dalla più recente. */
+	List<RichiestaScambio> getInviate();
+
+	/** Accetta una richiesta in attesa ricevuta dall'utente loggato. */
+	Esito accetta(String richiestaId);
+
+	/** Rifiuta una richiesta in attesa ricevuta dall'utente loggato. */
+	Esito rifiuta(String richiestaId);
 }

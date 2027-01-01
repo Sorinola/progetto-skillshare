@@ -29,6 +29,31 @@ public class ScambioServiceImpl extends RemoteServiceServlet implements ScambioS
 		return manager.getRicevute(utenteLoggato());
 	}
 
+	@Override
+	public List<RichiestaScambio> getInviate() {
+		return manager.getInviate(utenteLoggato());
+	}
+
+	@Override
+	public Esito accetta(String richiestaId) {
+		try {
+			manager.accetta(utenteLoggato(), richiestaId);
+			return new Esito(true, "Richiesta accettata!");
+		} catch (IllegalArgumentException e) {
+			return new Esito(false, e.getMessage());
+		}
+	}
+
+	@Override
+	public Esito rifiuta(String richiestaId) {
+		try {
+			manager.rifiuta(utenteLoggato(), richiestaId);
+			return new Esito(true, "Richiesta rifiutata.");
+		} catch (IllegalArgumentException e) {
+			return new Esito(false, e.getMessage());
+		}
+	}
+
 	private String utenteLoggato() {
 		return SessioneUtente.getUsername(getThreadLocalRequest());
 	}

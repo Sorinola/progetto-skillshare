@@ -103,6 +103,69 @@ class ScambioManagerTest {
 		assertTrue(manager.getRicevute(null).isEmpty());
 	}
 
+	// --- #11 Accettare o rifiutare richieste ---
+
+	@Test
+	void accetta_passaAdAccettataEIlRichiedenteLoVede() {
+		manager.inviaRichiesta("mario", "a1", "Lezioni di chitarra");
+
+		manager.accetta("luca", idUnicaRichiesta());
+
+		assertEquals(StatoRichiesta.ACCETTATA, manager.getInviate("mario").get(0).getStato());
+	}
+
+	@Test
+	void rifiuta_passaARifiutata() {
+		manager.inviaRichiesta("mario", "a1", "Lezioni di chitarra");
+
+		manager.rifiuta("luca", idUnicaRichiesta());
+
+		assertEquals(StatoRichiesta.RIFIUTATA, manager.getInviate("mario").get(0).getStato());
+	}
+
+	@Test
+	void soloIlDestinatarioPuoRispondere() {
+		manager.inviaRichiesta("mario", "a1", "Lezioni di chitarra");
+		String id = idUnicaRichiesta();
+
+		for (String altro : new String[] { "mario", "anna", null }) {
+			assertThrows(IllegalArgumentException.class, () -> manager.accetta(altro, id));
+			assertThrows(IllegalArgumentException.class, () -> manager.rifiuta(altro, id));
+		}
+		assertEquals(StatoRichiesta.IN_ATTESA, repository.trova(id).getStato());
+	}
+
+	@Test
+	void nonSiPuoRispondereDueVolte() {
+		manager.inviaRichiesta("mario", "a1", "Lezioni di chitarra");
+		String id = idUnicaRichiesta();
+		manager.accetta("luca", id);
+
+		assertThrows(IllegalArgumentException.class, () -> manager.rifiuta("luca", id));
+		assertEquals(StatoRichiesta.ACCETTATA, repository.trova(id).getStato());
+	}
+
+	@Test
+	void nonSiPuoRispondereAUnaRichiestaCheNonEsiste() {
+		assertThrows(IllegalArgumentException.class, () -> manager.accetta("luca", "inesistente"));
+		assertThrows(IllegalArgumentException.class, () -> manager.rifiuta("luca", null));
+	}
+
+	@Test
+	void getInviate_mostraSoloLeMie() {
+		manager.inviaRichiesta("mario", "a1", "Lezioni di chitarra");
+		manager.inviaRichiesta("anna", "a1", "Lezioni di inglese");
+
+		List<RichiestaScambio> inviate = manager.getInviate("mario");
+		assertEquals(1, inviate.size());
+		assertEquals("Lezioni di chitarra", inviate.get(0).getProposta());
+		assertTrue(manager.getInviate("luca").isEmpty());
+	}
+
+	private String idUnicaRichiesta() {
+		return repository.tutte().get(0).getId();
+	}
+
 	private void salva(String id, String destinatario, long data) {
 		RichiestaScambio richiesta = new RichiestaScambio();
 		richiesta.setId(id);

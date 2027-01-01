@@ -13,4 +13,10 @@ public interface ScambioServiceAsync {
 	void inviaRichiesta(String annuncioId, String proposta, AsyncCallback<Esito> callback);
 
 	void getRicevute(AsyncCallback<List<RichiestaScambio>> callback);
+
+	void getInviate(AsyncCallback<List<RichiestaScambio>> callback);
+
+	void accetta(String richiestaId, AsyncCallback<Esito> callback);
+
+	void rifiuta(String richiestaId, AsyncCallback<Esito> callback);
 }

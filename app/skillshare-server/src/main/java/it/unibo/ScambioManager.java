@@ -50,6 +50,34 @@ public class ScambioManager {
 		repository.salva(richiesta);
 	}
 
+	/** Accetta una richiesta in attesa. Può farlo solo chi l'ha ricevuta. */
+	public synchronized void accetta(String username, String richiestaId) {
+		rispondi(username, richiestaId, StatoRichiesta.ACCETTATA);
+	}
+
+	/** Rifiuta una richiesta in attesa. Può farlo solo chi l'ha ricevuta. */
+	public synchronized void rifiuta(String username, String richiestaId) {
+		rispondi(username, richiestaId, StatoRichiesta.RIFIUTATA);
+	}
+
+	private void rispondi(String username, String richiestaId, StatoRichiesta nuovoStato) {
+		if (username == null) {
+			throw new IllegalArgumentException("Devi fare il login.");
+		}
+		RichiestaScambio richiesta = repository.trova(richiestaId);
+		if (richiesta == null) {
+			throw new IllegalArgumentException("Questa richiesta non esiste.");
+		}
+		if (!richiesta.getDestinatarioUsername().equals(username)) {
+			throw new IllegalArgumentException("Puoi rispondere solo alle richieste che hai ricevuto.");
+		}
+		if (richiesta.getStato() != StatoRichiesta.IN_ATTESA) {
+			throw new IllegalArgumentException("Hai già risposto a questa richiesta.");
+		}
+		richiesta.setStato(nuovoStato);
+		repository.salva(richiesta);
+	}
+
 	/** Restituisce le richieste ricevute dall'utente, dalla più recente. */
 	public List<RichiestaScambio> getRicevute(String username) {
 		List<RichiestaScambio> ricevute = new ArrayList<>();
@@ -60,6 +88,18 @@ public class ScambioManager {
 		}
 		ricevute.sort(Comparator.comparingLong(RichiestaScambio::getDataCreazione).reversed());
 		return ricevute;
+	}
+
+	/** Restituisce le richieste inviate dall'utente, dalla più recente. */
+	public List<RichiestaScambio> getInviate(String username) {
+		List<RichiestaScambio> inviate = new ArrayList<>();
+		for (RichiestaScambio richiesta : repository.tutte()) {
+			if (richiesta.getRichiedenteUsername().equals(username)) {
+				inviate.add(richiesta);
+			}
+		}
+		inviate.sort(Comparator.comparingLong(RichiestaScambio::getDataCreazione).reversed());
+		return inviate;
 	}
 
 	private boolean haRichiestaInAttesa(String richiedente, String annuncioId) {
