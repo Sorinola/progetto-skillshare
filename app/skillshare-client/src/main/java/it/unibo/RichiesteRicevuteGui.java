@@ -112,6 +112,9 @@ public class RichiesteRicevuteGui {
 			if (richiesta.getStato() == StatoRichiesta.IN_ATTESA) {
 				tabella.setWidget(riga, 4, creaPulsanti(richiesta));
 			}
+			if (richiesta.getStato() == StatoRichiesta.ACCETTATA) {
+				tabella.setWidget(riga, 4, creaChatButton(richiesta));
+			}
 			riga++;
 		}
 	}
@@ -142,6 +145,12 @@ public class RichiesteRicevuteGui {
 				messaggioLabel.setText("Errore di collegamento con il server. Riprova.");
 			}
 		};
+	}
+
+	private Button creaChatButton(RichiestaScambio richiesta) {
+		Button chatButton = new Button("Chat");
+		chatButton.addClickHandler(event -> new ChatGui(utente, richiesta).mostra());
+		return chatButton;
 	}
 
 	/** Lo stato scritto come lo legge l'utente. La usa anche RichiesteInviateGui. */

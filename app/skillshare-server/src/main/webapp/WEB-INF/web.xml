@@ -32,6 +32,15 @@
   </servlet-mapping>
 
   <servlet>
+    <servlet-name>chatServlet</servlet-name>
+    <servlet-class>it.unibo.ChatServiceImpl</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>chatServlet</servlet-name>
+    <url-pattern>/app/chat</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
     <servlet-name>annuncioServlet</servlet-name>
     <servlet-class>it.unibo.AnnuncioServiceImpl</servlet-class>
   </servlet>
